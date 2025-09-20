@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Syed Faheem Hussain — Personal Blog</title>
+    <meta
+      name="description"
+      content="Personal blog homepage — long scrolling layout with creative tabs, dark mode, counters, timeline, newsletter, typing effect, and accessible post modals."
+    />
+
+    <style>
+      :root {
+        --bg: #f7f9fc;
+        --card: #ffffff;
+        --text: #17202a;
+        --muted: #556070;
+        --accent: #007bff;
+        --glass: rgba(255, 255, 255, 0.6);
+        --radius: 14px;
+        --shadow: 0 6px 18px rgba(18, 25, 40, 0.08);
+      }
+      :root.dark {
+        --bg: #0b0f14;
+        --card: #0f1720;
+        --text: #e6eef8;
+        --muted: #9fb0c6;
+        --accent: #4ea8ff;
+        --glass: rgba(255, 255, 255, 0.02);
+        --shadow: 0 6px 24px rgba(2, 6, 12, 0.6);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(
+          180deg,
+          var(--bg) 0%,
+          color-mix(in srgb, var(--bg) 90%, white 10%) 100%
+        );
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+        scroll-behavior: smooth;
+      }
+
+      /* NAVBAR */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: color-mix(in srgb, var(--card) 85%, transparent 15%);
+        backdrop-filter: blur(6px);
+        box-shadow: var(--shadow);
+      }
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+        gap: 10px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #7bc7ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      .site-name {
+        font-weight: 800;
+      }
+      .site-full {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      nav ul {
+        display: flex;
+        gap: 18px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      nav a:hover {
+        color: var(--text);
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(6, 60, 120, 0.08);
+      }
+      .ghost {
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 9px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 82vh;
+        display: grid;
+        align-items: center;
+        place-items: center;
+        padding: 48px 20px;
+      }
+      .hero-inner {
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 36px;
+        align-items: center;
+      }
+      .hero-card {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 36px;
+        box-shadow: var(--shadow);
+      }
+      .hero h1 {
+        font-size: clamp(26px, 4vw, 46px);
+        margin: 0 0 8px;
+      }
+      .typed {
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .hero p {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .profile-figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 18px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, var(--glass), transparent);
+      }
+      .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #f5f7fb, #dbeeff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--accent);
+      }
+      .mini {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* TABS / CREATIVE BLOCK */
+      .tabs-sec {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 24px;
+      }
+      .tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .tab {
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--card);
+        cursor: pointer;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .tab.active {
+        background: linear-gradient(90deg, var(--accent), #66b6ff);
+        color: white;
+        box-shadow: 0 8px 30px rgba(6, 60, 120, 0.08);
+      }
+      .tab-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        padding: 16px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        transition: transform 0.28s ease, box-shadow 0.28s ease;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+      }
+      .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .readmore {
+        display: inline-block;
+        margin-top: 12px;
+        color: var(--accent);
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* ABOUT */
+      .about {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+      }
+      .about .bio {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .about h2 {
+        margin-top: 0;
+      }
+
+      /* FEATURED POSTS LONG GRID */
+      .posts {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 18px;
+      }
+      .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .post-card {
+        border-radius: 12px;
+        overflow: hidden;
+        background: linear-gradient(
+          180deg,
+          var(--card),
+          color-mix(in srgb, var(--card) 92%, black 8%)
+        );
+        box-shadow: var(--shadow);
+      }
+      .post-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+      }
+      .post-body {
+        padding: 16px;
+      }
+
+      /* WOW section */
+      .wow {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 36px;
+        border-radius: 14px;
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--accent) 6%, transparent 94%),
+          transparent
+        );
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .counters {
+        display: flex;
+        gap: 18px;
+      }
+      .count {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+        min-width: 120px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .count strong {
+        display: block;
+        font-size: 20px;
+      }
+      .count span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* TIMELINE */
+      .timeline {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 18px;
+      }
+      .timeline-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .timeline-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .timeline-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin-top: 6px;
+      }
+      .timeline-content {
+        background: var(--card);
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        flex: 1;
+      }
+
+      /* NEWSLETTER */
+      .newsletter {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 18px;
+        background: linear-gradient(90deg, #eaf4ff, transparent);
+        border-radius: 12px;
+      }
+      .newsletter form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .newsletter input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      /* CONTACT */
+      .contact {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 28px;
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+      .contact form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .contact textarea {
+        grid-column: 1/3;
+        min-height: 120px;
+      }
+      input,
+      textarea {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: transparent;
+        color: var(--text);
+      }
+
+      /* MODAL */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 12, 0.6);
+        z-index: 2000;
+        padding: 20px;
+      }
+      .modal.show {
+        display: flex;
+      }
+      .modal-card {
+        max-width: 900px;
+        background: var(--card);
+        padding: 22px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        max-height: 80vh;
+        overflow: auto;
+      }
+      .modal-close {
+        float: right;
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      /* FOOTER */
+      footer {
+        margin-top: 36px;
+        padding: 36px 20px;
+        background: transparent;
+        color: var(--muted);
+      }
+      .site-footer {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* small screens */
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .about {
+          grid-template-columns: 1fr;
+        }
+        .posts-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nav-inner {
+          padding: 12px;
+        }
+      }
+      @media (max-width: 560px) {
+        .posts-grid {
+          grid-template-columns: 1fr;
+        }
+        nav ul {
+          display: none;
+        }
+        .hero {
+          padding: 28px 12px;
+        }
+        .hero-card {
+          padding: 20px;
+        }
+        .profile-figure {
+          flex-direction: row;
+        }
+        .contact form {
+          grid-template-columns: 1fr;
+        }
+        .newsletter form {
+          flex-direction: column;
+        }
+      }
+
+      /* subtle entrance animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: all 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo-wrap">
+            <div class="logo" aria-hidden>SF</div>
+            <div>
+              <div class="site-name">Syed Faheem Hussain</div>
+              <div class="site-full">
+                Web & Tech • Student • Practical Guides
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="controls">
+          <button
+            id="toggleTheme"
+            class="ghost"
+            title="Toggle dark / light mode"
+          >
+            🌙
+          </button>
+          <a href="#blog" class="btn">Read Posts</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-card reveal">
+            <h1>
+              Welcome — I'm
+              <span style="white-space: nowrap">Syed Faheem Hussain</span>
+              <span aria-hidden>👋</span>
+            </h1>
+            <p class="mini">
+              I build small tools, share clear tutorials, and document
+              step-by-step projects for students.
+            </p>
+            <p style="margin: 8px 0">
+              I am a <span class="typed" id="typed"></span>
+            </p>
+            <div class="hero-actions">
+              <a href="#blog" class="btn">Explore Blog</a>
+              <a href="#about" class="ghost">About Me</a>
+            </div>
+
+            <div
+              style="
+                margin-top: 22px;
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+              "
+            >
+              <div class="profile-figure">
+                <div class="avatar">SF</div>
+                <div style="text-align: center">
+                  <strong>Syed Faheem</strong>
+                  <div class="mini">CS Student • Web Dev • Crypto</div>
+                </div>
+              </div>
+              <div class="card" style="flex: 1; min-width: 220px">
+                <h3>Purpose</h3>
+                <p class="mini">
+                  This blog shares practical, step-by-step guides and real
+                  experiences from my university projects and small freelance
+                  work — neutral, factual, and designed to help students
+                  reproduce results.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="profile-figure reveal" style="justify-self: end">
+            <div style="text-align: center">
+              <div
+                style="font-weight: 800; font-size: 14px; color: var(--muted)"
+              >
+                Featured
+              </div>
+              <div style="margin-top: 8px">
+                Top Post: <strong>How I built a mini crypto lab</strong>
+              </div>
+              <div style="margin-top: 14px">
+                <a class="btn" href="#blog">Read It</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="newsletter reveal" aria-label="Newsletter signup">
+        <h3 style="margin: 0 0 8px">Join the newsletter</h3>
+        <p class="mini" style="margin: 0 0 12px">
+          Get short, practical guides and project updates — once or twice a
+          month.
+        </p>
+        <form
+          onsubmit="event.preventDefault();alert('Subscribed — thanks! (demo)')"
+        >
+          <input type="email" placeholder="Your email" required />
+          <button class="btn">Subscribe</button>
+        </form>
+      </section>
+
+      <!-- TABS CREATIVE BLOCK -->
+      <section class="tabs-sec reveal">
+        <div class="tabs" role="tablist" aria-label="Content categories">
+          <button class="tab active" data-tab="tech">Tech</button>
+          <button class="tab" data-tab="life">Life</button>
+          <button class="tab" data-tab="ideas">Ideas</button>
+          <button class="tab" data-tab="tutorials">Tutorials</button>
+        </div>
+
+        <div id="tabContent">
+          <!-- Tech: include actionable details for students -->
+          <div class="tab-grid" data-content="tech">
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=1"
+                alt="Modern JS Tricks"
+              />
+              <h3>Modern JS Tricks</h3>
+              <p>
+                Practical patterns: clean async/await usage, modular code, small
+                utilities. Example: debouncing input, using Fetch with error
+                handling, and small code snippets you can copy.
+              </p>
+              <div class="readmore" data-post="post-js">Read more</div>
+            </article>
+
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=2"
+                alt="Crypto experiments"
+              />
+              <h3>Simple Crypto Experiments</h3>
+              <p>
+                Step-by-step experiments: Caesar, Vigenère, and a small DES
+                exploration. Each write-up explains strengths, weaknesses, and
+                practical learning takeaways.
+              </p>
+              <div class="readmore" data-post="post-crypto">Read more</div>
+            </article>
+
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=3"
+                alt="Responsive CSS"
+              />
+              <h3>Responsive CSS Patterns</h3>
+              <p>
+                Reusable layout snippets: fluid grids, mobile-first breakpoints,
+                and simple utilities to make responsive sites quickly.
+              </p>
+              <div class="readmore" data-post="post-css">Read more</div>
+            </article>
+          </div>
+
+          <!-- Life: daily routines and learning tips with real, neutral advice -->
+          <div class="tab-grid" data-content="life" style="display: none">
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=10"
+                alt="Daily Routines"
+              />
+              <h3>Daily Routines</h3>
+              <p>
+                Real routine: study blocks (2×90 minutes), short breaks, evening
+                lab time. Prioritize sleep, consistency, and focused practice —
+                practical steps anyone can try.
+              </p>
+              <div class="readmore" data-post="post-routine">Read more</div>
+            </article>
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=11"
+                alt="Learning Tips"
+              />
+              <h3>Learning Tips</h3>
+              <p>
+                Techniques: active recall, spaced repetition, teach-back
+                (explain to others). Small daily habits lead to measurable
+                improvement.
+              </p>
+              <div class="readmore" data-post="post-learning">Read more</div>
+            </article>
+          </div>
+
+          <!-- Ideas: real-life project & client tips -->
+          <div class="tab-grid" data-content="ideas" style="display: none">
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=20"
+                alt="Project ideas"
+              />
+              <h3>Project Ideas</h3>
+              <p>
+                Small, real projects: local restaurant ordering, simple
+                inventory DB (MealManager), and student portfolio sites. Each
+                idea includes a minimal scope to finish quickly.
+              </p>
+              <div class="readmore" data-post="post-ideas">Read more</div>
+            </article>
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=21"
+                alt="Finding clients"
+              />
+              <h3>Finding Clients & Selling Work</h3>
+              <p>
+                Simple, ethical steps: build a small portfolio, define a clear
+                offer, contact local businesses, and use honest pricing.
+                Practical scripts for first messages and simple proposals
+                included.
+              </p>
+              <div class="readmore" data-post="post-clients">Read more</div>
+            </article>
+          </div>
+
+          <!-- Tutorials: playlists and teacher recommendations -->
+          <div class="tab-grid" data-content="tutorials" style="display: none">
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=30"
+                alt="C projects"
+              />
+              <h3>Beginner C Projects</h3>
+              <p>
+                Step-by-step projects: arrays, linked lists, and file handling.
+                Each tutorial provides starter code and exercises to practice.
+              </p>
+              <div class="readmore" data-post="post-c">Read more</div>
+            </article>
+            <article class="card">
+              <img
+                src="https://picsum.photos/600/360?random=31"
+                alt="XAMPP guide"
+              />
+              <h3>Setting up XAMPP & PHP</h3>
+              <p>
+                Guide to run a local server, connect to MySQL, and deploy a
+                small PHP + MySQL app for your class projects.
+              </p>
+              <div class="readmore" data-post="post-xampp">Read more</div>
+            </article>
+            <article class="card">
+              <div
+                style="
+                  padding: 12px;
+                  border-radius: 10px;
+                  background: linear-gradient(180deg, #fff, #f6fbff);
+                "
+              >
+                <h4>Recommended playlists</h4>
+                <p class="mini">
+                  For full-course playlists, I usually recommend creators who
+                  focus on clear fundamentals and hands-on projects — search for
+                  highly rated channels on YouTube like freeCodeCamp, Traversy
+                  Media, The Net Ninja, and CS Dojo.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT PREVIEW -->
+      <section id="about" class="about reveal">
+        <div class="bio">
+          <h2>About Me — Real & Honest</h2>
+          <p>
+            My name is <strong>Syed Faheem Hussain</strong>. I am a Computer
+            Science student who builds small, useful projects and writes
+            practical tutorials. I focus on clear, repeatable steps so learners
+            can reproduce results. I avoid making claims I can't prove —
+            everything I publish here is based on my direct work or careful
+            study.
+          </p>
+
+          <h4>What I can do consistently</h4>
+          <ul>
+            <li>
+              Web development (HTML, CSS, JavaScript) — build responsive pages
+              and small frontends.
+            </li>
+            <li>
+              Backend basics (Firebase, MySQL) — set up simple databases and
+              connect apps.
+            </li>
+            <li>
+              Programming (C, Java, Python) — implement algorithms, data
+              structures, and student projects.
+            </li>
+            <li>
+              Small encryption experiments — implement classic ciphers and learn
+              cryptography fundamentals.
+            </li>
+            <li>
+              Project workflows — design a minimal MVP, test locally, and
+              prepare a simple demo.
+            </li>
+          </ul>
+
+          <h4>What I don’t claim</h4>
+          <p class="mini">
+            I avoid offering services I cannot deliver reliably (for example:
+            large-scale enterprise deployments, advanced cryptanalysis for
+            production security). I will always be transparent about what I can
+            and cannot do.
+          </p>
+
+          <p><a class="btn" href="#contact">Work with me</a></p>
+        </div>
+        <div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 12px;
+            "
+          >
+            <div class="card">
+              <h3>Experience</h3>
+              <p class="mini">
+                University projects, personal tools, and small freelance tasks.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Skills</h3>
+              <p class="mini">
+                C, Java, Python, HTML/CSS/JS, Firebase, SQL, basic cryptography.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Current Focus</h3>
+              <p class="mini">
+                Improve frontend craft and document reproducible tutorials for
+                students.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Availability</h3>
+              <p class="mini">
+                Open to student collaborations and small freelance tasks with
+                clear scope.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED BLOG POSTS -->
+      <section id="blog" class="posts reveal">
+        <h2 style="margin: 8px 0 18px">Featured Posts</h2>
+        <div class="posts-grid">
+          <article class="post-card">
+            <img src="https://picsum.photos/900/600?random=41" alt="post" />
+            <div class="post-body">
+              <h3>How I built a mini crypto lab</h3>
+              <p class="mini">
+                A neutral, fact-based walkthrough of implementing classic
+                ciphers, running small experiments, and learning practical
+                lessons about security for educational purposes.
+              </p>
+              <p style="margin-top: 12px">
+                <span class="ghost readmore" data-post="post-crypto"
+                  >Read more</span
+                >
+              </p>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <img src="https://picsum.photos/900/600?random=42" alt="post" />
+            <div class="post-body">
+              <h3>Responsive patterns I use</h3>
+              <p class="mini">
+                Patterns and code you can reuse to make responsive pages that
+                work well on small student projects.
+              </p>
+              <p style="margin-top: 12px">
+                <span class="ghost readmore" data-post="post-css"
+                  >Read more</span
+                >
+              </p>
+            </div>
+          </article>
+
+          <article class="post-card">
+            <img src="https://picsum.photos/900/600?random=43" alt="post" />
+            <div class="post-body">
+              <h3>Beginner-friendly C projects</h3>
+              <p class="mini">
+                Complete examples with starter code for arrays, linked lists,
+                and file handling — built to help you practice and learn.
+              </p>
+              <p style="margin-top: 12px">
+                <span class="ghost readmore" data-post="post-c">Read more</span>
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- extra long content to make page longer -->
+        <div style="margin-top: 26px; display: grid; gap: 12px">
+          <div class="card">
+            <h3>Long form: My university project — MealManager</h3>
+            <p class="mini">
+              An in-depth summary of the MealManager database project, with
+              reproducible database schema and sample SQL queries.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Case Study: Final Entrepreneurship Project — HealthSync</h3>
+            <p class="mini">
+              Financial feasibility, market analysis, and concept images used in
+              the final submission.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Tutorial: MySQL Connector with Java</h3>
+            <p class="mini">
+              Step-by-step guide to connect Java apps to MySQL using VS Code and
+              proper dependency management.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- WOW Section with Counters -->
+      <section class="wow reveal">
+        <div>
+          <h2 style="margin: 0 0 8px">Little milestones</h2>
+          <p class="mini" style="margin: 0 0 12px">
+            Small wins add up — here are a few counts from my journey.
+          </p>
+          <div class="counters">
+            <div class="count">
+              <strong data-target="28">0</strong><span>Posts</span>
+            </div>
+            <div class="count">
+              <strong data-target="1200">0</strong><span>Readers</span>
+            </div>
+            <div class="count">
+              <strong data-target="14">0</strong><span>Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="min-width: 220px; text-align: right">
+          <h3 style="margin: 0">Timeline</h3>
+          <p class="mini" style="margin: 6px 0 12px">
+            Click each milestone to open details.
+          </p>
+          <a class="btn" href="#contact">Collaborate</a>
+        </div>
+      </section>
+
+      <!-- TIMELINE LIST -->
+      <section class="timeline reveal">
+        <h3>My journey — key milestones</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <strong>Started programming (first year)</strong>
+              <p class="mini">
+                Learned C basics: variables, loops, arrays — small practice
+                tasks and assignments.
+              </p>
+              <div style="margin-top: 6px">
+                <span class="readmore" data-post="post-journey-1"
+                  >Read more</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <strong>MealManager — DB project</strong>
+              <p class="mini">
+                Designed an ER model, implemented MySQL tables, and connected a
+                web frontend for a restaurant management project.
+              </p>
+              <div style="margin-top: 6px">
+                <span class="readmore" data-post="post-mealmanager"
+                  >Read more</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <strong>HealthSync — Final entrepreneurship project</strong>
+              <p class="mini">
+                Prepared business & financial feasibility analysis and
+                presentation materials for final submission.
+              </p>
+              <div style="margin-top: 6px">
+                <span class="readmore" data-post="post-healthsync"
+                  >Read more</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact reveal">
+        <h2>Contact</h2>
+        <form
+          onsubmit="event.preventDefault();alert('Thanks — message sent (demo)')"
+        >
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+          <textarea placeholder="Your message"></textarea>
+          <button class="btn" style="grid-column: 1/3; padding: 12px">
+            Send Message
+          </button>
+        </form>
+
+        <div style="margin-top: 14px; color: var(--muted)">
+          Connect:
+          <a
+            href="https://www.instagram.com/syedfaheem.1?utm_source=qr&igsh=MTQ1b2dndDlvMnQyMQ=="
+            >Instagram</a
+          >
+          • <a href="https://github.com/SyedFaheem1">GitHub</a> •
+          <a
+            href="https://www.linkedin.com/in/syed-faheem-hussain-1ab1492a6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+            >LinkedIn</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="site-footer">
+        <div>© 2025 Syed Faheem Hussain — Built with care</div>
+        <div style="color: var(--muted)">Made for students & curious minds</div>
+      </div>
+    </footer>
+
+    <!-- MODAL MARKUP FOR POSTS -->
+    <div
+      id="modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="modal-card" role="document">
+        <div><span id="modalClose" class="modal-close">✕</span></div>
+        <div id="modalContent">
+          <!-- dynamic content inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Theme toggle with persistence
+      const root = document.documentElement;
+      const toggle = document.getElementById("toggleTheme");
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark")
+        root.classList.add("dark"), (toggle.textContent = "☀️");
+
+      toggle.addEventListener("click", () => {
+        root.classList.toggle("dark");
+        const isDark = root.classList.contains("dark");
+        toggle.textContent = isDark ? "☀️" : "🌙";
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+
+      // Typing effect
+      (function () {
+        const el = document.getElementById("typed");
+        const words = ["Developer", "Blogger", "Student", "Problem Solver"];
+        let i = 0,
+          j = 0,
+          word = "",
+          isDeleting = false;
+        const speed = 80;
+        function type() {
+          word = words[i];
+          el.textContent = word.substring(0, j) + (isDeleting ? "" : "");
+          if (!isDeleting) {
+            j++;
+            if (j > word.length) {
+              isDeleting = true;
+              setTimeout(type, 600);
+              return;
+            }
+          } else {
+            j--;
+            if (j === 0) {
+              isDeleting = false;
+              i = (i + 1) % words.length;
+            }
+          }
+          setTimeout(type, speed);
+        }
+        type();
+      })();
+
+      // Tabs behaviour
+      const tabs = document.querySelectorAll(".tab");
+      const tabGrids = document.querySelectorAll("[data-content]");
+      tabs.forEach((t) =>
+        t.addEventListener("click", () => {
+          tabs.forEach((x) => x.classList.remove("active"));
+          t.classList.add("active");
+          const key = t.dataset.tab;
+          tabGrids.forEach(
+            (g) =>
+              (g.style.display = g.dataset.content === key ? "grid" : "none")
+          );
+          // small stagger animation
+          document
+            .querySelectorAll('[data-content="' + key + '"] .card')
+            .forEach((c, i) => {
+              c.style.transform = "translateY(20px)";
+              c.style.opacity = 0;
+              setTimeout(() => {
+                c.style.transform = "none";
+                c.style.opacity = 1;
+              }, 90 * i);
+            });
+        })
+      );
+
+      // Reveal on scroll
+      const reveals = document.querySelectorAll(".reveal");
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("show");
+          });
+        },
+        { threshold: 0.12 }
+      );
+      reveals.forEach((r) => obs.observe(r));
+
+      // Counters when visible
+      const counters = document.querySelectorAll("[data-target]");
+      const cntObs = new IntersectionObserver(
+        (ents, o) => {
+          ents.forEach((e) => {
+            if (e.isIntersecting) {
+              const el = e.target;
+              const target = +el.dataset.target;
+              let current = 0;
+              const step = Math.max(1, Math.floor(target / 80));
+              const t = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                  el.textContent = target;
+                  clearInterval(t);
+                } else el.textContent = current;
+              }, 18);
+              o.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      counters.forEach((c) => cntObs.observe(c));
+
+      // Modal logic for 'Read more' — loads content from an in-page object
+      const modal = document.getElementById("modal");
+      const modalContent = document.getElementById("modalContent");
+      const modalClose = document.getElementById("modalClose");
+      const postData = {
+        "post-js": {
+          title: "Modern JS Tricks — Practical Patterns",
+          body: `
+    <p>This post covers practical JavaScript techniques that help you write clearer, more maintainable code. Each example is small, runnable, and explained step-by-step: debouncing inputs, using fetch with retry, modular functions, and simple utilities.</p>
+    
+    <h4>Why this helps students</h4>
+    <p class="mini">
+      Small, focused examples accelerate learning. Try each snippet in a sandbox (like JSFiddle, CodePen, or even the browser console) to see immediate results. 
+    </p>
+
+    <h4>What you will learn</h4>
+    <ul>
+      <li><strong>Debouncing & Throttling:</strong> Control how often functions run (e.g., typing in a search box).</li>
+      <li><strong>Fetch with Retry:</strong> Handle unstable networks gracefully by retrying requests with delays.</li>
+      <li><strong>Modular Functions:</strong> Write smaller, reusable functions instead of long messy code blocks.</li>
+      <li><strong>Utility Helpers:</strong> Create tiny functions (like formatDate, capitalize, cloneObject) that save time.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Don’t just copy-paste — <em>modify the code</em> and test different scenarios.  
+      👉 Write short notes beside each snippet to explain it in your own words.  
+      👉 Try combining two tricks together (e.g., debounce + fetch) to build real-world mini projects.  
+      👉 Use browser DevTools to debug step by step and actually see the logic in action.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">MDN Docs</a> for deep explanations</li>
+      <li>Try <a href="https://codesandbox.io/">CodeSandbox</a> for quick practice</li>
+      <li>Follow JS communities on GitHub & Reddit for peer learning</li>
+    </ul>
+
+    <h4>Final Note</h4>
+    <p class="mini">
+      Modern JS is less about memorizing syntax and more about <strong>understanding patterns</strong>.  
+      The more you practice, the faster you’ll recognize which trick to use in real-world projects.
+    </p>
+  `,
+        },
+
+        "post-crypto": {
+          title: "Simple Crypto Experiments — Learning Through Practice",
+          body: `
+    <p>
+      Neutral walkthrough of classic ciphers (Caesar, Vigenère) and a basic DES experiment used only for educational understanding. 
+      The content explains how each cipher works, demonstrates code, and highlights practical weaknesses — 
+      the goal is <strong>learning, not secure production use</strong>.
+    </p>
+
+    <h4>My Real Process & Struggle</h4>
+    <p class="mini">
+      When I began experimenting, I had very limited resources. I read scattered papers, wrote small implementations, 
+      and tested edge cases. I made many mistakes; each one taught me about key management, predictable patterns, 
+      and why modern cryptography needs strong libraries. These write-ups reflect that learning path — honest, reproducible, and neutral.
+    </p>
+
+    <h4>What Students Can Gain</h4>
+    <ul>
+      <li><strong>Step-by-step intuition:</strong> See how letters shift in Caesar and how key length matters in Vigenère.</li>
+      <li><strong>Hands-on coding:</strong> Short scripts you can run in Python or JavaScript to encrypt/decrypt small messages.</li>
+      <li><strong>Concept of weaknesses:</strong> Learn why simple frequency analysis breaks Caesar and why DES is vulnerable to brute force.</li>
+      <li><strong>Mindset for growth:</strong> Mistakes are part of learning — debugging teaches more than copying solutions.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Start with pen-and-paper examples before coding.  
+      👉 Write your own encrypt/decrypt functions and compare results with known solutions.  
+      👉 Try breaking your own cipher text — use frequency analysis on Caesar, repeat-key detection on Vigenère.  
+      👉 For DES, just focus on how round keys work and why 56 bits is considered weak today.  
+    </p>
+
+    <h4>Extra Learning Resources</h4>
+    <ul>
+      <li><a href="https://www.crypto101.io/">Crypto 101 (Free Book)</a> — beginner-friendly explanations</li>
+      <li><a href="https://cryptohack.org/">CryptoHack</a> — hands-on cryptography challenges</li>
+      <li><a href="https://en.wikipedia.org/wiki/Data_Encryption_Standard">DES (Wikipedia)</a> — technical but insightful</li>
+    </ul>
+
+    <h4>Final Note</h4>
+    <p class="mini">
+      These experiments are not about building secure systems but about <strong>understanding the history and design of cryptography</strong>. 
+      Once you know why older systems fail, you’ll appreciate why modern encryption standards (like AES) are built the way they are.
+    </p>
+  `,
+        },
+
+        "post-css": {
+          title: "Responsive CSS Patterns",
+          body: `
+    <p>
+      Practical layout patterns: fluid grids, utility classes, and mobile-first breakpoints. 
+      Includes copy-paste examples students can adapt to their projects.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Ability to build layouts that adapt across devices.</li>
+      <li>Understanding of when to use grids vs. flexbox.</li>
+      <li>Reusable utility classes that speed up styling.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Test layouts by resizing your browser window.  
+      👉 Try replacing fixed widths with percentages or <code>minmax()</code> in CSS Grid.  
+      👉 Build a small page (like a portfolio) and make it fully mobile-friendly.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://css-tricks.com/snippets/css/complete-guide-grid/">CSS Grid Guide</a></li>
+      <li><a href="https://flexboxfroggy.com/">Flexbox Froggy</a> — interactive game</li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design">MDN Responsive Design</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      Responsive patterns are everywhere — from landing pages to dashboards. 
+      Once you master them, you’ll avoid messy “fixed-width” designs that break on mobile.
+    </p>
+  `,
+        },
+
+        "post-routine": {
+          title: "Daily Routines for Consistent Progress",
+          body: `
+    <p>
+      A tested routine: two focused study blocks of 60–90 minutes, a short break, then hands-on practice. 
+      Consistency and small, repeated actions make progress measurable.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Better focus with less burnout.</li>
+      <li>Ability to balance theory with coding practice.</li>
+      <li>A repeatable schedule that builds habits over time.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Use a timer (Pomodoro style: 25 min focus, 5 min break).  
+      👉 Keep distractions away — silence notifications during blocks.  
+      👉 After each session, write down <em>one key takeaway</em> in a notebook.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=ykMzzZolhdk">Pomodoro Method (YouTube)</a></li>
+      <li><a href="https://jamesclear.com/atomic-habits">Atomic Habits by James Clear</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      Many developers succeed not by working longer, but by working smarter — consistent short blocks 
+      of learning are more effective than rare long study marathons.
+    </p>
+  `,
+        },
+
+        "post-learning": {
+          title: "Learning Tips — Active & Practical",
+          body: `
+    <p>
+      Use active recall (quiz yourself), spaced repetition, and teach-back. 
+      Start with small projects and incrementally add features — this approach beats passive reading.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Better memory retention with less wasted time.</li>
+      <li>Ability to explain concepts clearly, which strengthens understanding.</li>
+      <li>Confidence in applying theory directly in code.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 After reading, close the book and explain the idea out loud.  
+      👉 Use spaced repetition tools like Anki to revisit difficult topics.  
+      👉 Teach a friend (or record yourself teaching) to test clarity.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://apps.ankiweb.net/">Anki (Spaced Repetition Tool)</a></li>
+      <li><a href="https://www.coursera.org/learn/learning-how-to-learn">Learning How to Learn (Coursera)</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      Active learners progress faster — they don’t just read, they <em>practice, explain, and apply</em>. 
+      This is the same method top students and self-taught developers rely on.
+    </p>
+  `,
+        },
+
+        "post-ideas": {
+          title: "Small Project Ideas — Start and Finish",
+          body: `
+    <p>
+      Project scopes with minimum viable features: e.g. a simple to-do app, a student portfolio, 
+      or a meal-ordering prototype. Each idea lists 3 core features to ship within a week.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Ability to plan and complete a project (not just start it).</li>
+      <li>Portfolio-ready work to showcase skills.</li>
+      <li>Confidence from finishing small but real applications.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Define the <em>minimum 3 features</em> before coding.  
+      👉 Don’t add extra features until the basic version is done.  
+      👉 Share finished work online for accountability.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://frontendmentor.io/">Frontend Mentor</a> — practice projects</li>
+      <li><a href="https://github.com/firstcontributions">First Contributions (GitHub)</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      Employers value <em>finished projects</em> more than unfinished big ideas. 
+      Learning to scope small teaches discipline and makes you job-ready.
+    </p>
+  `,
+        },
+
+        "post-clients": {
+          title: "How to Find Clients — Practical First Steps",
+          body: `
+    <p>
+      Build a 1-page portfolio, define a clear micro-offer (e.g. a landing page for $50), 
+      and message local businesses with a short, polite pitch. 
+      Include before/after mockups and an honest timeline.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Confidence to approach real clients.</li>
+      <li>Experience building professional projects for others.</li>
+      <li>Understanding of pricing and value delivery.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Start small — offer one clear service, not everything at once.  
+      👉 Collect feedback from the first client and improve your pitch.  
+      👉 Track every outreach attempt in a simple spreadsheet.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://freelance.habr.com/">Freelance Habr</a> — small freelance jobs</li>
+      <li><a href="https://www.upwork.com/resources">Upwork Guides</a></li>
+      <li><a href="https://www.indiehackers.com/">Indie Hackers</a> — community discussions</li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      Many freelancers begin with micro-projects for local businesses. 
+      These early projects build credibility and help you move on to bigger, higher-paying work.
+    </p>
+  `,
+        },
+
+        "post-c": {
+          title: "Beginner C Projects — Hands-On",
+          body: `
+    <p>
+      Projects include array utilities, a small student record manager using files, and command-line tools. 
+      Each project has starter code and exercises to make incremental progress.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Stronger grasp of arrays, pointers, and file handling.</li>
+      <li>Problem-solving habits with low-level code.</li>
+      <li>Confidence writing small but complete C programs.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Compile often and fix errors one by one.  
+      👉 Test edge cases (empty arrays, large numbers, missing files).  
+      👉 Add comments in your own words for every function.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://www.learn-c.org/">Learn-C.org</a> — interactive lessons</li>
+      <li><a href="https://www.geeksforgeeks.org/c-programming-language/">GeeksforGeeks C</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      C builds strong programming foundations. 
+      These projects may look small, but they mirror how real systems manage data behind the scenes.
+    </p>
+  `,
+        },
+
+        "post-xampp": {
+          title: "XAMPP & PHP — Local Server Basics",
+          body: `
+    <p>
+      Step-by-step to install XAMPP, create a MySQL database, and connect a simple PHP page. 
+      Ideal for university projects that require a backend.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Understanding of local development environments.</li>
+      <li>Ability to set up MySQL databases and test queries.</li>
+      <li>First steps into backend programming with PHP.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Always check Apache and MySQL services are running.  
+      👉 Save your project in <code>htdocs</code> folder to access via <code>localhost</code>.  
+      👉 Debug using <code>error_log()</code> and MySQL console.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://www.apachefriends.org/index.html">XAMPP Official Docs</a></li>
+      <li><a href="https://www.php.net/docs.php">PHP Manual</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      XAMPP is widely used in university projects and prototypes. 
+      It teaches the basics of local hosting before moving to production servers.
+    </p>
+  `,
+        },
+
+        "post-journey-1": {
+          title: "Starting Out — My Early Mistakes and Lessons",
+          body: `
+    <p>
+      I began with small homework tasks and slow progress. 
+      Key lessons: practice a lot, read official docs, and keep simple examples. 
+      This section is honest about struggle and how repeated practice leads to competence.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Motivation by seeing common struggles.</li>
+      <li>Encouragement to keep trying even when progress feels slow.</li>
+      <li>Understanding that mistakes are normal in coding.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Document every mistake and its fix — this becomes your personal guide.  
+      👉 Start with official docs, then move to blogs/tutorials for examples.  
+      👉 Review old projects to see your growth over time.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://freecodecamp.org/news">freeCodeCamp Stories</a></li>
+      <li><a href="https://dev.to/">DEV Community</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      Every developer’s journey begins with confusion and mistakes. 
+      Being open about these struggles helps you connect with other learners and stay motivated.
+    </p>
+  `,
+        },
+
+        "post-mealmanager": {
+          title: "MealManager — Database Project (Summary)",
+          body: `
+    <p>
+      ER design, sample tables, and queries. 
+      I include SQL snippets that I used in the project so students can reproduce the backend locally.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Hands-on experience designing ER diagrams and relationships.</li>
+      <li>Practice writing and testing SQL queries.</li>
+      <li>Understanding of database structure for real projects.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Try modifying the schema and see how queries change.  
+      👉 Use sample data to practice joins and aggregations.  
+      👉 Always back up your database before testing big changes.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://www.mysqltutorial.org/">MySQL Tutorial</a></li>
+      <li><a href="https://firebase.google.com/docs">Firebase Docs</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      Database-backed apps like MealManager are common in restaurants, schools, and businesses. 
+      Learning to model data correctly is a core skill in software development.
+    </p>
+  `,
+        },
+
+        "post-healthsync": {
+          title: "HealthSync — Entrepreneurship Case Study",
+          body: `
+    <p>
+      Concept, basic market analysis, and financial roadmap used for the final submission. 
+      Focused on replicable methods and conservative estimates.
+    </p>
+
+    <h4>What Students Will Gain</h4>
+    <ul>
+      <li>Exposure to entrepreneurship thinking in tech projects.</li>
+      <li>Understanding of financial feasibility basics.</li>
+      <li>Framework for presenting ideas professionally.</li>
+    </ul>
+
+    <h4>Study Tips</h4>
+    <p class="mini">
+      👉 Start with a clear problem statement before proposing solutions.  
+      👉 Keep your financial assumptions realistic.  
+      👉 Use visuals (charts/tables) to make reports clearer.  
+    </p>
+
+    <h4>Extra Resources</h4>
+    <ul>
+      <li><a href="https://www.strategyzer.com/books/business-model-generation">Business Model Generation</a></li>
+      <li><a href="https://leanstartup.com/">Lean Startup Principles</a></li>
+    </ul>
+
+    <h4>Real-World Use</h4>
+    <p class="mini">
+      HealthSync is just one case study, but the methods (market research, financial feasibility, conservative planning) 
+      apply to any student project or startup idea.
+    </p>
+    
+  `,
+        },
+      };
+
+      function openPost(id) {
+        const p = postData[id];
+        if (!p) return;
+        modalContent.innerHTML = `<h2>${p.title}</h2>${p.body}`;
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      document.querySelectorAll(".readmore").forEach((el) =>
+        el.addEventListener("click", (e) => {
+          const id = el.dataset.post;
+          openPost(id);
+        })
+      );
+
+      modalClose.addEventListener("click", () => {
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.remove("show");
+          modal.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      // Smooth reveal + small extra smooth scroll behaviour already handled by CSS scroll-behavior
+
+      // Accessibility: close modal with Esc
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          modal.classList.remove("show");
+          modal.setAttribute("aria-hidden", "true");
+        }
+      });
+    </script>
+  </body>
+</html>
